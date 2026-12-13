@@ -1,5 +1,5 @@
 /* AI 비서실 — 프런트엔드
- * Google 로그인(GIS) → 세션 토큰(sessionStorage) → 릴레이 API.
+ * Google 로그인(GIS) → 세션 토큰(localStorage) → 릴레이 API.
  * 비밀값 없음. 모든 값은 config.js(공개 정보)에서만 읽습니다.
  */
 (function () {
@@ -208,10 +208,10 @@
   /* ── 세션 ────────────────────────────────────────────────── */
 
   function loadSession() {
-    var saved = readJson(sessionStorage, SESSION_KEY, null);
+    var saved = readJson(localStorage, SESSION_KEY, null);
     if (!saved || !saved.token) return null;
     if (saved.expires_at && saved.expires_at * 1000 < Date.now()) {
-      sessionStorage.removeItem(SESSION_KEY);
+      localStorage.removeItem(SESSION_KEY);
       return null;
     }
     return saved;
@@ -219,7 +219,7 @@
 
   function saveSession(session) {
     state.session = session;
-    writeJson(sessionStorage, SESSION_KEY, session);
+    writeJson(localStorage, SESSION_KEY, session);
   }
 
   function showLogin(message) {
@@ -234,7 +234,7 @@
 
   function forceLogout(message) {
     stopTimers();
-    sessionStorage.removeItem(SESSION_KEY);
+    localStorage.removeItem(SESSION_KEY);
     state.directives = [];
     state.roomItems = [];
     el.directiveThread.innerHTML = '';
@@ -248,9 +248,9 @@
     el.loginScreen.hidden = true;
     el.appScreen.hidden = false;
     el.userEmail.textContent = session.email || '';
-    state.directives = readJson(sessionStorage, DIRECTIVES_KEY, []);
-    state.hiddenBefore = sessionStorage.getItem(HIDDEN_KEY) || null;
-    state.meetingTurns = normaliseTurns(readJson(sessionStorage, TURNS_KEY, 4));
+    state.directives = readJson(localStorage, DIRECTIVES_KEY, []);
+    state.hiddenBefore = localStorage.getItem(HIDDEN_KEY) || null;
+    state.meetingTurns = normaliseTurns(readJson(localStorage, TURNS_KEY, 4));
     setView(state.view);
     renderDirectives();
     renderModeUI();
@@ -454,7 +454,7 @@
       pill.classList.toggle('is-active', active);
       pill.setAttribute('aria-checked', active ? 'true' : 'false');
     });
-    try { sessionStorage.setItem(VIEW_KEY, state.view); } catch (e) { /* private mode */ }
+    try { localStorage.setItem(VIEW_KEY, state.view); } catch (e) { /* private mode */ }
   }
 
   function meetingCount(items) {
@@ -612,7 +612,7 @@
   }
 
   function persistDirectives() {
-    writeJson(sessionStorage, DIRECTIVES_KEY, state.directives.slice(-50));
+    writeJson(localStorage, DIRECTIVES_KEY, state.directives.slice(-50));
   }
 
   async function refreshDirectives() {
@@ -830,7 +830,7 @@
       return;
     }
     state.hiddenBefore = latest;
-    sessionStorage.setItem(HIDDEN_KEY, latest);
+    localStorage.setItem(HIDDEN_KEY, latest);
     renderRoom();
     el.undoClear.hidden = false;
     toast('화면에서만 감췄어요. 서버 기록은 그대로예요.');
@@ -838,7 +838,7 @@
 
   function undoClear() {
     state.hiddenBefore = null;
-    sessionStorage.removeItem(HIDDEN_KEY);
+    localStorage.removeItem(HIDDEN_KEY);
     renderRoom();
     el.undoClear.hidden = true;
   }
@@ -912,7 +912,7 @@
     el.turnPills.forEach(function (pill) {
       pill.addEventListener('click', function () {
         state.meetingTurns = normaliseTurns(pill.dataset.turns);
-        writeJson(sessionStorage, TURNS_KEY, state.meetingTurns);
+        writeJson(localStorage, TURNS_KEY, state.meetingTurns);
         renderModeUI();
       });
     });
@@ -941,7 +941,7 @@
   /* ── 시작 ────────────────────────────────────────────────── */
 
   function start() {
-    state.view = normaliseView(sessionStorage.getItem(VIEW_KEY));
+    state.view = normaliseView(localStorage.getItem(VIEW_KEY));
     bind();
     setView(state.view);
     renderModeUI();
