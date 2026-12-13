@@ -173,7 +173,7 @@ h1, h2, p { margin: 0; }
 
 .tabs {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 4px;
   margin: 4px 14px 0;
   padding: 4px;
@@ -184,11 +184,14 @@ h1, h2, p { margin: 0; }
   border: 0;
   background: transparent;
   border-radius: 11px;
-  padding: 9px 4px;
-  font-size: 13.5px;
+  padding: 9px 2px;
+  font-size: 12.5px;
   font-weight: 600;
   color: var(--ink-soft);
+  letter-spacing: -0.03em;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .tab.is-active { background: var(--card); color: var(--ink); box-shadow: 0 1px 2px rgba(29, 27, 22, 0.08); }
 
@@ -461,6 +464,502 @@ h1, h2, p { margin: 0; }
 }
 .pill.is-active { background: var(--ink); border-color: var(--ink); color: #fffdf8; }
 .turn-hint { margin-top: 6px; font-size: 11px; color: var(--ink-soft); }
+
+/* ── 탭 3 · 대표실 ───────────────────────────────────────── */
+.ceo-panel { overflow: hidden; }
+
+.ceo-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 3px 8px;
+  padding: 12px 14px 8px;
+}
+.ceo-head h2 {
+  grid-column: 1;
+  grid-row: 1;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ceo-head .panel-sub {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  max-width: none;
+}
+
+.view-toggle {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: end;
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  background: var(--paper-deep);
+  border-radius: 999px;
+  flex: none;
+}
+.view-pill {
+  border: 0;
+  background: transparent;
+  border-radius: 999px;
+  padding: 5px 10px;
+  min-height: 28px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.view-pill.is-active {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(29, 27, 22, 0.14);
+}
+
+.ceo-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 2px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ── 대표실 장면 ─────────────────────────────────────────── */
+.office-scene {
+  position: relative;
+  width: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(29, 27, 22, 0.16);
+  box-shadow: 0 10px 26px rgba(29, 27, 22, 0.16);
+  background: #0b1220;
+  line-height: 0;
+}
+.office-svg { display: block; width: 100%; height: auto; }
+.office-svg text { font-family: inherit; }
+.office-scene * { transition: fill 0.45s ease, stop-color 0.45s ease, opacity 0.45s ease, transform 0.5s ease; }
+
+/* 낮 */
+.office-scene[data-view="day"] {
+  --sky-1: #e3f2fe;
+  --sky-2: #c3e2fa;
+  --sky-3: #9cc9e9;
+  --city: #a9bfd2;
+  --city-far: #c9dbe8;
+  --city-win: #ffffff;
+  --city-win-op: 0.32;
+  --cloud: #ffffff;
+  --cloud-op: 0.92;
+  --star-op: 0;
+  --orb: #fff3c4;
+  --orb-glow: #ffedaa;
+  --orb-op: 1;
+  --orb-y: 0px;
+  --shine-op: 0.12;
+  --frame: #34322c;
+  --frame-hi: #837e70;
+  --wall: #f3ecdf;
+  --wall-2: #e7dcc8;
+  --skirting: #cdbfa7;
+  --sill: #f1e9d9;
+  --floor-1: #c69a6d;
+  --floor-2: #8f6644;
+  --floor-glow: #ffffff;
+  --floor-glow-op: 0.16;
+  --floor-line: #6f4e33;
+  --desk-1: #f1e4cc;
+  --desk-2: #c9ac85;
+  --desk-front-1: #b18f6b;
+  --desk-front-2: #8b6c4f;
+  --desk-hi: #fff7e8;
+  --desk-edge: #9c7b58;
+  --drawer: #a4835f;
+  --handle: #6f5640;
+  --plate-1: #f7e4ae;
+  --plate-2: #cba85f;
+  --plate-base: #b9974f;
+  --plate-text: #2f2410;
+  --monitor: #23262b;
+  --screen-1: #101c19;
+  --screen-2: #0a1310;
+  --screen-ink: #d9f7e8;
+  --screen-dim: #7f9c92;
+  --screen-dot: #35d399;
+  --screen-bar: #1f2f2a;
+  --screen-bar-fill: #35d399;
+  --metal: #8d9096;
+  --cup: #fffdf7;
+  --cup-handle: #e7ddca;
+  --coffee: #4b2c19;
+  --saucer: #f4eee2;
+  --steam-op: 0.4;
+  --pot: #b5785a;
+  --pot-rim: #9c6247;
+  --leaf: #4f9364;
+  --leaf-2: #3a7350;
+  --leaf-3: #5fa873;
+  --pickle-body: #7cc05f;
+  --muse-body: #c9b8f6;
+  --eye: #241f1a;
+  --beret: #6b56b8;
+  --stem: #4c7f3c;
+  --bubble: #fffdf8;
+  --bubble-ink: #1d1b16;
+  --bubble-dot: #1f8f5f;
+  --char-shadow: rgba(29, 27, 22, 0.18);
+  --lamp-shade: #35322b;
+  --cord: #3a3730;
+  --bulb: #ffe9b8;
+  --lamp-glow-color: #ffd98a;
+  --lamp-op: 0.05;
+  --bulb-op: 0.45;
+  --ceiling: #e9e0d0;
+}
+
+/* 노을 */
+.office-scene[data-view="sunset"] {
+  --sky-1: #33406b;
+  --sky-2: #a8566f;
+  --sky-3: #f2a45f;
+  --city: #3d3049;
+  --city-far: #5d4560;
+  --city-win: #ffd9a0;
+  --city-win-op: 0.55;
+  --cloud: #f6b27a;
+  --cloud-op: 0.6;
+  --star-op: 0.22;
+  --orb: #ffcf8a;
+  --orb-glow: #ff9d5c;
+  --orb-op: 0.95;
+  --orb-y: 26px;
+  --shine-op: 0.08;
+  --frame: #2e2b2b;
+  --frame-hi: #6d6259;
+  --wall: #f0e3d2;
+  --wall-2: #e3d2bd;
+  --skirting: #c8b49a;
+  --sill: #ece0cd;
+  --floor-1: #b07f57;
+  --floor-2: #734c31;
+  --floor-glow: #ffb877;
+  --floor-glow-op: 0.24;
+  --floor-line: #5c3c26;
+  --desk-1: #ecdcc2;
+  --desk-2: #bf9f79;
+  --desk-front-1: #a5825f;
+  --desk-front-2: #7d5f45;
+  --desk-hi: #ffe9cf;
+  --desk-edge: #8f6f4f;
+  --drawer: #977653;
+  --handle: #634c38;
+  --plate-1: #f4dda2;
+  --plate-2: #c49f54;
+  --plate-base: #ad8b44;
+  --plate-text: #2b2110;
+  --monitor: #1f2026;
+  --screen-1: #131a1a;
+  --screen-2: #0c1210;
+  --screen-ink: #f3e6cd;
+  --screen-dim: #8b8b7c;
+  --screen-dot: #ffcc7a;
+  --screen-bar: #262a26;
+  --screen-bar-fill: #ffcc7a;
+  --metal: #85868c;
+  --cup: #fdf6e8;
+  --cup-handle: #e2d4bd;
+  --coffee: #432611;
+  --saucer: #efe5d5;
+  --steam-op: 0.55;
+  --pot: #a96f52;
+  --pot-rim: #8d5942;
+  --leaf: #487f56;
+  --leaf-2: #356247;
+  --leaf-3: #5a9066;
+  --pickle-body: #74b25a;
+  --muse-body: #c0aef0;
+  --eye: #221d1a;
+  --beret: #634ea8;
+  --stem: #456f37;
+  --bubble: #fffaf1;
+  --bubble-ink: #241d16;
+  --bubble-dot: #d9863f;
+  --char-shadow: rgba(29, 20, 12, 0.24);
+  --lamp-shade: #302c28;
+  --cord: #342f29;
+  --bulb: #ffdfa6;
+  --lamp-glow-color: #ffbf73;
+  --lamp-op: 0.45;
+  --bulb-op: 0.9;
+  --ceiling: #e2d4c0;
+}
+
+/* 밤 */
+.office-scene[data-view="night"] {
+  --sky-1: #050a15;
+  --sky-2: #0c162c;
+  --sky-3: #223052;
+  --city: #0a101d;
+  --city-far: #121a2b;
+  --city-win: #ffd489;
+  --city-win-op: 0.92;
+  --cloud: #1b2540;
+  --cloud-op: 0.55;
+  --star-op: 1;
+  --orb: #f6f2e0;
+  --orb-glow: #cfd8ff;
+  --orb-op: 0.9;
+  --orb-y: -16px;
+  --shine-op: 0.05;
+  --frame: #23211f;
+  --frame-hi: #5a544a;
+  --wall: #d9cdb9;
+  --wall-2: #cbbfaa;
+  --skirting: #ad9c83;
+  --sill: #ded2be;
+  --floor-1: #a67c54;
+  --floor-2: #6c4a31;
+  --floor-glow: #ffcb87;
+  --floor-glow-op: 0.32;
+  --floor-line: #52371f;
+  --desk-1: #e6d6bc;
+  --desk-2: #b99a72;
+  --desk-front-1: #9c7b58;
+  --desk-front-2: #75583d;
+  --desk-hi: #ffeccd;
+  --desk-edge: #87684a;
+  --drawer: #8f6f4c;
+  --handle: #5b4632;
+  --plate-1: #efd79b;
+  --plate-2: #bd9850;
+  --plate-base: #a5813f;
+  --plate-text: #281f0e;
+  --monitor: #1b1d21;
+  --screen-1: #0d1c17;
+  --screen-2: #08120f;
+  --screen-ink: #d6f8e6;
+  --screen-dim: #7d9a90;
+  --screen-dot: #35d399;
+  --screen-bar: #1c2c27;
+  --screen-bar-fill: #35d399;
+  --metal: #7f8085;
+  --cup: #f8f1e2;
+  --cup-handle: #ddd0b9;
+  --coffee: #3a210f;
+  --saucer: #e9dfcd;
+  --steam-op: 0.6;
+  --pot: #a26a4e;
+  --pot-rim: #86543e;
+  --leaf: #437a52;
+  --leaf-2: #2f5b41;
+  --leaf-3: #54885f;
+  --pickle-body: #6fae55;
+  --muse-body: #b9a6ec;
+  --eye: #1f1b17;
+  --beret: #5c479c;
+  --stem: #3f6833;
+  --bubble: #fffaf0;
+  --bubble-ink: #241d16;
+  --bubble-dot: #1f8f5f;
+  --char-shadow: rgba(12, 10, 8, 0.34);
+  --lamp-shade: #2c2924;
+  --cord: #302b24;
+  --bulb: #fff0c4;
+  --lamp-glow-color: #ffcf7a;
+  --lamp-op: 0.8;
+  --bulb-op: 1;
+  --ceiling: #cfc2ac;
+}
+
+/* 장면 요소 색 */
+.sky-1 { stop-color: var(--sky-1); }
+.sky-2 { stop-color: var(--sky-2); }
+.sky-3 { stop-color: var(--sky-3); }
+.orb-glow { stop-color: var(--orb-glow); }
+.lamp-glow-color { stop-color: var(--lamp-glow-color); }
+.floor-glow { stop-color: var(--floor-glow); }
+.floor-1 { stop-color: var(--floor-1); }
+.floor-2 { stop-color: var(--floor-2); }
+.desk-1 { stop-color: var(--desk-1); }
+.desk-2 { stop-color: var(--desk-2); }
+.desk-front-1 { stop-color: var(--desk-front-1); }
+.desk-front-2 { stop-color: var(--desk-front-2); }
+.plate-1 { stop-color: var(--plate-1); }
+.plate-2 { stop-color: var(--plate-2); }
+.screen-1 { stop-color: var(--screen-1); }
+.screen-2 { stop-color: var(--screen-2); }
+
+.wall { fill: var(--wall); }
+.ceiling { fill: var(--ceiling); }
+.ceiling-light { fill: var(--bulb); opacity: calc(var(--bulb-op) * 0.7); }
+.wall-2 { fill: var(--wall-2); }
+.skirting { fill: var(--skirting); }
+.floor { fill: url(#floorGrad); }
+.floor-line { stroke: var(--floor-line); stroke-width: 1; opacity: 0.16; }
+.floor-glow { fill: url(#floorGlowGrad); opacity: var(--floor-glow-op); }
+
+.frame { fill: var(--frame); }
+.frame-hi { stroke: var(--frame-hi); stroke-width: 0.8; opacity: 0.55; }
+.sill { fill: var(--sill); }
+
+.sky-fill { fill: url(#skyGrad); }
+.stars { fill: #ffffff; opacity: var(--star-op); }
+.clouds { fill: var(--cloud); opacity: var(--cloud-op); }
+.orb-group { transform: translateY(var(--orb-y)); opacity: var(--orb-op); }
+.orb { fill: var(--orb); }
+.orb-glow { fill: url(#orbGlowGrad); }
+.city { fill: var(--city); }
+.city rect:nth-child(even) { opacity: 0.9; }
+.city-far { fill: var(--city-far); }
+.city-win { fill: var(--city-win); opacity: var(--city-win-op); }
+.city-windows { opacity: 1; }
+.city-windows-far { opacity: 0.6; }
+.antenna { stroke: var(--city); stroke-width: 1.4; }
+.glass-shine { fill: #ffffff; opacity: var(--shine-op); }
+
+.lamp-shade { fill: var(--lamp-shade); }
+.cord { stroke: var(--cord); stroke-width: 1.2; }
+.bulb { fill: var(--bulb); opacity: var(--bulb-op); }
+.lamp-glow { fill: url(#lampGlowGrad); opacity: var(--lamp-op); }
+
+.desk-shadow { fill: rgba(29, 20, 12, 0.2); }
+.desk-top { fill: url(#deskTopGrad); }
+.desk-hi { fill: var(--desk-hi); opacity: 0.55; }
+.desk-front { fill: url(#deskFrontGrad); }
+.desk-edge { fill: var(--desk-edge); opacity: 0.7; }
+.drawer { fill: var(--drawer); }
+.handle { fill: var(--handle); }
+.plate-body { fill: url(#plateGrad); }
+.plate-base { fill: var(--plate-base); }
+.plate-text { fill: var(--plate-text); font-size: 5.8px; font-weight: 700; letter-spacing: 0.01em; }
+
+.monitor { fill: var(--monitor); }
+.screen { fill: url(#screenGrad); }
+.metal { fill: var(--metal); }
+.screen-text { fill: var(--screen-dim); font-size: 6px; font-weight: 600; }
+.screen-ink { fill: var(--screen-ink); font-size: 7px; font-weight: 700; }
+.screen-dim { fill: var(--screen-dim); font-size: 5.6px; }
+.screen-dot { fill: var(--screen-dot); }
+.screen-bar { fill: var(--screen-bar); }
+.screen-bar-fill { fill: var(--screen-bar-fill); opacity: 0.9; }
+
+.saucer { fill: var(--saucer); }
+.cup { fill: var(--cup); }
+.cup-handle { fill: none; stroke: var(--cup-handle); stroke-width: 1.6; }
+.coffee { fill: var(--coffee); }
+.steam { fill: none; stroke: var(--cup); stroke-width: 1.3; stroke-linecap: round; opacity: var(--steam-op); }
+
+.pot { fill: var(--pot); }
+.pot-rim { fill: var(--pot-rim); }
+.leaf { fill: var(--leaf); }
+.leaf-2 { fill: var(--leaf-2); }
+.leaf-3 { fill: var(--leaf-3); opacity: 0.85; }
+
+.char-shadow { fill: var(--char-shadow); }
+.pickle-body { fill: var(--pickle-body); }
+.muse-body { fill: var(--muse-body); }
+.eye { fill: var(--eye); }
+.mouth { fill: none; stroke: var(--eye); stroke-width: 1.2; stroke-linecap: round; }
+.beret { fill: var(--beret); }
+.stem { stroke: var(--stem); stroke-width: 2; stroke-linecap: round; }
+
+.bubble-body { fill: var(--bubble); }
+.bubble-tail { fill: var(--bubble); }
+.bubble-text { fill: var(--bubble-ink); font-size: 8.5px; font-weight: 700; letter-spacing: -0.01em; }
+.bubble-dot { fill: var(--bubble-dot); }
+.office-scene.is-busy .bubble-dot { fill: #e0a800; animation: pulse 1.4s infinite; }
+.office-scene.is-server-down .screen-dot { fill: var(--danger); }
+
+/* ── 임원 상태 카드 ─────────────────────────────────────── */
+.exec-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 8px;
+}
+.exec-card {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 11px 9px;
+  box-shadow: var(--shadow);
+  min-width: 0;
+}
+.exec-card::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: 18px;
+  width: 10px;
+  height: 10px;
+  background: var(--card);
+  border-left: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+  transform: rotate(45deg);
+}
+.exec-top { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.exec-avatar {
+  flex: none;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  border: 1px solid rgba(29, 27, 22, 0.08);
+}
+.exec-avatar.pickle { background: var(--pickle); }
+.exec-avatar.muse { background: var(--muse); }
+.exec-id { display: flex; flex-direction: column; min-width: 0; }
+.exec-id strong { font-size: 12.5px; letter-spacing: -0.02em; white-space: nowrap; }
+.exec-role { font-size: 10px; color: var(--ink-soft); }
+.exec-status {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.exec-dot {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #1f8f5f;
+}
+.exec-card.is-busy .exec-dot { background: #e0a800; animation: pulse 1.4s infinite; }
+.exec-note {
+  margin-top: 3px;
+  font-size: 10.5px;
+  color: var(--ink-soft);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── 빠른 실행 ──────────────────────────────────────────── */
+.ceo-actions { display: flex; gap: 8px; align-items: stretch; }
+.primary-action {
+  flex: 1 1 auto;
+  min-height: 46px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--ink);
+  color: #fffdf8;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.primary-action:active { transform: translateY(1px); }
+.ceo-ghost { flex: none; padding: 0 14px; font-size: 12.5px; min-height: 46px; border-radius: 14px; }
+.ceo-sync { font-size: 11px; color: #9b9486; text-align: center; }
 
 /* ── 토스트 ─────────────────────────────────────────────── */
 .toast {

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F4F1EA">
 <title>AI 비서실 · 피클 AI × 메타 뮤즈</title>
 <link rel="preconnect" href="https://accounts.google.com">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
 <body>
 <div id="app">
@@ -47,6 +47,7 @@
     <nav class="tabs" role="tablist" aria-label="비서실 탭">
       <button class="tab is-active" id="tab-directive-button" data-tab="directive" role="tab" aria-selected="true" type="button">비서실 지시</button>
       <button class="tab" id="tab-room-button" data-tab="room" role="tab" aria-selected="false" type="button">에이전트 채팅방</button>
+      <button class="tab" id="tab-ceo-button" data-tab="ceo" role="tab" aria-selected="false" type="button">🏢 대표실</button>
     </nav>
 
     <main class="main">
@@ -123,13 +124,296 @@
           </div>
         </div>
       </section>
+
+      <!-- 탭 3 · 대표실 -->
+      <section class="tab-panel ceo-panel" id="tab-ceo" role="tabpanel" aria-labelledby="tab-ceo-button" hidden>
+        <div class="ceo-head">
+          <h2>🏢 대표실</h2>
+          <div class="view-toggle" role="radiogroup" aria-label="창밖 시간대">
+            <button class="view-pill" data-view="day" role="radio" aria-checked="false" type="button">낮</button>
+            <button class="view-pill" data-view="sunset" role="radio" aria-checked="false" type="button">노을</button>
+            <button class="view-pill" data-view="night" role="radio" aria-checked="false" type="button">밤</button>
+          </div>
+          <p class="panel-sub">창밖 분위기를 골라 보세요.</p>
+        </div>
+
+        <div class="ceo-body">
+          <div class="office-scene" id="office-scene" data-view="day">
+            <svg class="office-svg" viewBox="0 0 360 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop class="sky-1" offset="0"></stop>
+                  <stop class="sky-2" offset="0.58"></stop>
+                  <stop class="sky-3" offset="1"></stop>
+                </linearGradient>
+                <radialGradient id="orbGlowGrad">
+                  <stop class="orb-glow" offset="0" stop-opacity="0.8"></stop>
+                  <stop class="orb-glow" offset="1" stop-opacity="0"></stop>
+                </radialGradient>
+                <radialGradient id="lampGlowGrad">
+                  <stop class="lamp-glow-color" offset="0" stop-opacity="0.65"></stop>
+                  <stop class="lamp-glow-color" offset="1" stop-opacity="0"></stop>
+                </radialGradient>
+                <radialGradient id="floorGlowGrad">
+                  <stop class="floor-glow" offset="0" stop-opacity="0.9"></stop>
+                  <stop class="floor-glow" offset="1" stop-opacity="0"></stop>
+                </radialGradient>
+                <linearGradient id="floorGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop class="floor-1" offset="0"></stop>
+                  <stop class="floor-2" offset="1"></stop>
+                </linearGradient>
+                <linearGradient id="deskTopGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop class="desk-1" offset="0"></stop>
+                  <stop class="desk-2" offset="1"></stop>
+                </linearGradient>
+                <linearGradient id="deskFrontGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop class="desk-front-1" offset="0"></stop>
+                  <stop class="desk-front-2" offset="1"></stop>
+                </linearGradient>
+                <linearGradient id="plateGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop class="plate-1" offset="0"></stop>
+                  <stop class="plate-2" offset="1"></stop>
+                </linearGradient>
+                <linearGradient id="screenGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop class="screen-1" offset="0"></stop>
+                  <stop class="screen-2" offset="1"></stop>
+                </linearGradient>
+                <pattern id="winFar" width="7" height="9" patternUnits="userSpaceOnUse">
+                  <rect class="city-win" x="0.5" y="1" width="2.4" height="2"></rect>
+                </pattern>
+                <pattern id="winNear" width="9" height="11" patternUnits="userSpaceOnUse">
+                  <rect class="city-win" x="1" y="1" width="3.2" height="2.8"></rect>
+                </pattern>
+                <clipPath id="glassClip">
+                  <rect x="19" y="23" width="322" height="304" rx="1"></rect>
+                </clipPath>
+                <filter id="bubbleShadow" x="-30%" y="-40%" width="160%" height="200%">
+                  <feDropShadow dx="0" dy="2" stdDeviation="2.4" flood-color="#1d1b16" flood-opacity="0.22"></feDropShadow>
+                </filter>
+              </defs>
+
+              <!-- 벽 · 천장 · 바닥 -->
+              <rect class="wall" x="0" y="0" width="360" height="341"></rect>
+              <rect class="ceiling" x="0" y="0" width="360" height="16"></rect>
+              <ellipse class="ceiling-light" cx="88" cy="14" rx="12" ry="2"></ellipse>
+              <ellipse class="ceiling-light" cx="268" cy="14" rx="12" ry="2"></ellipse>
+              <rect class="wall-2" x="0" y="327" width="360" height="14"></rect>
+              <rect class="floor" x="0" y="341" width="360" height="59"></rect>
+              <path class="floor-line" d="M0 356H360M0 378H360"></path>
+              <ellipse class="floor-glow" cx="176" cy="372" rx="160" ry="34"></ellipse>
+              <rect class="skirting" x="0" y="338" width="360" height="3.5"></rect>
+
+              <!-- 통유리 창 -->
+              <rect class="frame" x="12" y="16" width="336" height="318" rx="4"></rect>
+              <g clip-path="url(#glassClip)">
+                <rect class="sky-fill" x="19" y="23" width="322" height="304"></rect>
+                <g class="orb-group">
+                  <circle class="orb-glow" cx="190" cy="110" r="40"></circle>
+                  <circle class="orb" cx="190" cy="110" r="12"></circle>
+                </g>
+                <g class="stars">
+                  <circle cx="40" cy="46" r="1"></circle>
+                  <circle cx="66" cy="34" r="0.9"></circle>
+                  <circle cx="106" cy="44" r="1.1"></circle>
+                  <circle cx="150" cy="30" r="0.8"></circle>
+                  <circle cx="172" cy="58" r="1"></circle>
+                  <circle cx="214" cy="38" r="0.9"></circle>
+                  <circle cx="248" cy="28" r="1.2"></circle>
+                  <circle cx="284" cy="52" r="1"></circle>
+                  <circle cx="322" cy="36" r="0.9"></circle>
+                  <circle cx="332" cy="72" r="0.9"></circle>
+                  <circle cx="190" cy="78" r="0.7"></circle>
+                  <circle cx="128" cy="66" r="0.8"></circle>
+                  <circle cx="34" cy="86" r="0.8"></circle>
+                  <circle cx="230" cy="72" r="0.7"></circle>
+                  <circle cx="96" cy="60" r="0.7"></circle>
+                  <circle cx="266" cy="94" r="0.8"></circle>
+                  <circle cx="58" cy="130" r="0.8"></circle>
+                  <circle cx="312" cy="118" r="0.7"></circle>
+                </g>
+                <g class="clouds">
+                  <ellipse cx="248" cy="70" rx="24" ry="7.5"></ellipse>
+                  <ellipse cx="264" cy="64" rx="14" ry="6"></ellipse>
+                  <ellipse cx="234" cy="64" rx="12" ry="5"></ellipse>
+                  <ellipse cx="86" cy="122" rx="27" ry="8"></ellipse>
+                  <ellipse cx="104" cy="115" rx="16" ry="7"></ellipse>
+                  <ellipse cx="70" cy="116" rx="14" ry="6"></ellipse>
+                  <ellipse cx="308" cy="148" rx="20" ry="6"></ellipse>
+                  <ellipse cx="158" cy="166" rx="19" ry="6"></ellipse>
+                </g>
+
+                <!-- 멀리 보이는 빌딩 -->
+                <g class="city-far">
+                  <rect x="19" y="286" width="62" height="41"></rect>
+                  <rect x="94" y="292" width="50" height="35"></rect>
+                  <rect x="156" y="282" width="56" height="45"></rect>
+                  <rect x="226" y="290" width="52" height="37"></rect>
+                  <rect x="288" y="280" width="53" height="47"></rect>
+                </g>
+                <!-- 가까운 스카이라인 -->
+                <g class="city">
+                  <rect x="19" y="252" width="40" height="75"></rect>
+                  <rect x="64" y="196" width="28" height="131"></rect>
+                  <rect x="98" y="236" width="34" height="91"></rect>
+                  <rect x="138" y="210" width="26" height="117"></rect>
+                  <rect x="170" y="266" width="36" height="61"></rect>
+                  <rect x="212" y="176" width="30" height="151"></rect>
+                  <rect x="248" y="230" width="32" height="97"></rect>
+                  <rect x="286" y="204" width="30" height="123"></rect>
+                  <rect x="320" y="250" width="21" height="77"></rect>
+                </g>
+                <g class="city-windows">
+                  <rect x="19" y="252" width="40" height="75" fill="url(#winNear)"></rect>
+                  <rect x="64" y="196" width="28" height="131" fill="url(#winNear)"></rect>
+                  <rect x="98" y="236" width="34" height="91" fill="url(#winNear)"></rect>
+                  <rect x="138" y="210" width="26" height="117" fill="url(#winNear)"></rect>
+                  <rect x="170" y="266" width="36" height="61" fill="url(#winNear)"></rect>
+                  <rect x="212" y="176" width="30" height="151" fill="url(#winNear)"></rect>
+                  <rect x="248" y="230" width="32" height="97" fill="url(#winNear)"></rect>
+                  <rect x="286" y="204" width="30" height="123" fill="url(#winNear)"></rect>
+                  <rect x="320" y="250" width="21" height="77" fill="url(#winNear)"></rect>
+                </g>
+                <g class="city-windows-far">
+                  <rect x="19" y="286" width="62" height="41" fill="url(#winFar)"></rect>
+                  <rect x="94" y="292" width="50" height="35" fill="url(#winFar)"></rect>
+                  <rect x="156" y="282" width="56" height="45" fill="url(#winFar)"></rect>
+                  <rect x="226" y="290" width="52" height="37" fill="url(#winFar)"></rect>
+                  <rect x="288" y="280" width="53" height="47" fill="url(#winFar)"></rect>
+                </g>
+                <path class="antenna" d="M78 196V176M151 210V192M227 176V156"></path>
+                <path class="glass-shine" d="M46 327L102 23H120L64 327Z"></path>
+                <path class="glass-shine" d="M128 327L184 23H192L136 327Z"></path>
+              </g>
+              <!-- 창살 프레임 -->
+              <rect class="frame" x="125" y="23" width="6" height="304"></rect>
+              <rect class="frame" x="233" y="23" width="6" height="304"></rect>
+              <rect class="frame" x="19" y="100" width="322" height="5"></rect>
+              <rect class="frame-hi" x="19" y="23" width="322" height="304" fill="none"></rect>
+              <rect class="sill" x="4" y="333" width="352" height="10" rx="3"></rect>
+
+              <!-- 펜던트 조명 -->
+              <g class="lamps">
+                <path class="cord" d="M88 0V58"></path>
+                <path class="lamp-shade" d="M76 58H100L106 72H70Z"></path>
+                <ellipse class="bulb" cx="88" cy="73" rx="5" ry="2.6"></ellipse>
+                <circle class="lamp-glow" cx="88" cy="80" r="30"></circle>
+                <path class="cord" d="M268 0V58"></path>
+                <path class="lamp-shade" d="M256 58H280L286 72H250Z"></path>
+                <ellipse class="bulb" cx="268" cy="73" rx="5" ry="2.6"></ellipse>
+                <circle class="lamp-glow" cx="268" cy="80" r="30"></circle>
+              </g>
+
+              <!-- 책상 -->
+              <ellipse class="desk-shadow" cx="112" cy="396" rx="104" ry="8"></ellipse>
+              <g class="desk">
+                <rect class="desk-front" x="18" y="330" width="188" height="62" rx="7"></rect>
+                <rect class="desk-edge" x="18" y="330" width="188" height="3"></rect>
+                <rect class="drawer" x="132" y="340" width="62" height="18" rx="3"></rect>
+                <rect class="handle" x="155" y="348" width="16" height="2.6" rx="1.3"></rect>
+                <rect class="desk-top" x="12" y="316" width="200" height="15" rx="5"></rect>
+                <rect class="desk-hi" x="16" y="317.6" width="192" height="3" rx="1.5"></rect>
+                <!-- 명패 -->
+                <g class="plate">
+                  <rect class="plate-body" x="20" y="300" width="58" height="14" rx="2"></rect>
+                  <rect class="plate-base" x="18" y="313" width="62" height="3.4" rx="1.7"></rect>
+                  <text class="plate-text" x="49" y="310" text-anchor="middle">아린 대표 · CEO</text>
+                </g>
+                <!-- 모니터 -->
+                <rect class="metal" x="118" y="312" width="10" height="12" rx="2"></rect>
+                <rect class="metal" x="104" y="323" width="38" height="5" rx="2.5"></rect>
+                <rect class="monitor" x="84" y="246" width="78" height="67" rx="4"></rect>
+                <rect class="screen" x="88" y="250" width="70" height="59" rx="2.5"></rect>
+                <circle class="screen-dot" cx="94" cy="258" r="1.9"></circle>
+                <text class="screen-text" id="scene-server" x="99" y="260.5">서버 확인</text>
+                <text class="screen-ink" id="scene-meetings" x="94" y="274">최근 회의 0건</text>
+                <text class="screen-dim" id="scene-time" x="94" y="285">--:-- 동기화</text>
+                <rect class="screen-bar" x="94" y="294" width="58" height="3" rx="1.5"></rect>
+                <rect class="screen-bar-fill" x="94" y="294" width="24" height="3" rx="1.5"></rect>
+                <!-- 커피 -->
+                <ellipse class="saucer" cx="178" cy="316" rx="11" ry="2.6"></ellipse>
+                <path class="cup" d="M171 299H184V306A6.5 6.5 0 0 1 171 306Z"></path>
+                <path class="cup-handle" d="M184.5 301A4.2 4.2 0 0 1 184.5 306"></path>
+                <ellipse class="coffee" cx="177.5" cy="300" rx="5" ry="1.4"></ellipse>
+                <path class="steam" d="M175 295C172 291 177 288 174 283M181 295C184 291 179 288 182 283"></path>
+              </g>
+
+              <!-- 화분 -->
+              <g class="plant">
+                <path class="leaf" d="M341 360C330 342 328 323 337 309C346 324 348 343 341 360Z"></path>
+                <path class="leaf-2" d="M341 360C352 346 356 329 349 315C339 330 336 345 341 360Z"></path>
+                <path class="leaf-3" d="M341 360C336 339 338 321 345 307C352 323 350 343 341 360Z"></path>
+                <path class="pot" d="M327 356H355L351 383A4 4 0 0 1 347 386H335A4 4 0 0 1 331 383Z"></path>
+                <rect class="pot-rim" x="325" y="353" width="32" height="5" rx="2.5"></rect>
+              </g>
+
+              <!-- 임원 캐릭터 -->
+              <g class="chars">
+                <ellipse class="char-shadow" cx="250" cy="397" rx="19" ry="4"></ellipse>
+                <rect class="pickle-body" x="233" y="302" width="34" height="94" rx="17"></rect>
+                <circle class="eye" cx="243" cy="330" r="2.1"></circle>
+                <circle class="eye" cx="257" cy="330" r="2.1"></circle>
+                <path class="mouth" d="M245 338Q250 343 255 338"></path>
+                <path class="stem" d="M250 302V294"></path>
+
+                <ellipse class="char-shadow" cx="299" cy="397" rx="17" ry="4"></ellipse>
+                <rect class="muse-body" x="284" y="304" width="30" height="92" rx="15"></rect>
+                <circle class="eye" cx="292" cy="332" r="2.1"></circle>
+                <circle class="eye" cx="306" cy="332" r="2.1"></circle>
+                <path class="mouth" d="M294 340Q299 345 304 340"></path>
+                <ellipse class="beret" cx="299" cy="305" rx="16" ry="4.6"></ellipse>
+                <circle class="beret" cx="299" cy="299" r="2"></circle>
+              </g>
+
+              <!-- 상태 말풍선 -->
+              <g class="bubble">
+                <path class="bubble-tail" d="M242 288L234 303L252 293Z"></path>
+                <rect class="bubble-body" id="scene-bubble-box" x="212" y="262" width="120" height="26" rx="10" filter="url(#bubbleShadow)"></rect>
+                <circle class="bubble-dot" id="scene-dot" cx="232" cy="275" r="3.4"></circle>
+                <text class="bubble-text" id="scene-bubble" x="276" y="279" text-anchor="middle">대기 중</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="exec-row">
+            <article class="exec-card" id="exec-pickle">
+              <div class="exec-top">
+                <span class="exec-avatar pickle" aria-hidden="true">🥒</span>
+                <div class="exec-id">
+                  <strong>피클 AI</strong>
+                  <span class="exec-role">비서실장</span>
+                </div>
+              </div>
+              <p class="exec-status"><span class="exec-dot" aria-hidden="true"></span><span id="exec-pickle-text">대기 중</span></p>
+              <p class="exec-note" id="exec-pickle-note">최근 회의 0건</p>
+            </article>
+
+            <article class="exec-card" id="exec-muse">
+              <div class="exec-top">
+                <span class="exec-avatar muse" aria-hidden="true">🎨</span>
+                <div class="exec-id">
+                  <strong>메타 뮤즈</strong>
+                  <span class="exec-role">기획 실장</span>
+                </div>
+              </div>
+              <p class="exec-status"><span class="exec-dot" aria-hidden="true"></span><span id="exec-muse-text">대기 중</span></p>
+              <p class="exec-note" id="exec-muse-note">최근 회의 0건</p>
+            </article>
+          </div>
+
+          <div class="ceo-actions">
+            <button id="ceo-meeting" class="primary-action" type="button">🤝 자동 회의 열기</button>
+            <button id="ceo-directive" class="ghost-button ceo-ghost" type="button">지시 보내기</button>
+          </div>
+          <p class="ceo-sync" id="ceo-sync">릴레이 확인 중 · 28초마다 맞춰 봐요.</p>
+        </div>
+      </section>
     </main>
   </section>
 
   <div id="toast" class="toast" role="status" hidden></div>
 </div>
 
-<script src="config.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="config.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

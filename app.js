@@ -13,6 +13,12 @@
   var TURNS_KEY = 'aiOffice.meetingTurns';
   var DIRECTIVES_KEY = 'aiOffice.directives';
   var HIDDEN_KEY = 'aiOffice.hiddenBefore';
+  var VIEW_KEY = 'aiOffice.sceneView';
+
+  var TABS = ['directive', 'room', 'ceo'];
+  var VIEWS = ['day', 'sunset', 'night'];
+  var PICKLE_SOURCES = ['pickle'];
+  var MUSE_SOURCES = ['web', 'agent-room'];
 
   var DIRECTIVE_POLL_MS = 25000;
   var ROOM_POLL_MS = 28000;
@@ -43,8 +49,28 @@
 
     tabDirective: $('tab-directive-button'),
     tabRoom: $('tab-room-button'),
+    tabCeo: $('tab-ceo-button'),
     panelDirective: $('tab-directive'),
     panelRoom: $('tab-room'),
+    panelCeo: $('tab-ceo'),
+
+    scene: $('office-scene'),
+    sceneBubble: $('scene-bubble'),
+    sceneBubbleBox: $('scene-bubble-box'),
+    sceneDot: $('scene-dot'),
+    sceneServer: $('scene-server'),
+    sceneMeetings: $('scene-meetings'),
+    sceneTime: $('scene-time'),
+    viewPills: Array.prototype.slice.call(document.querySelectorAll('.view-pill')),
+    execPickle: $('exec-pickle'),
+    execMuse: $('exec-muse'),
+    execPickleText: $('exec-pickle-text'),
+    execMuseText: $('exec-muse-text'),
+    execPickleNote: $('exec-pickle-note'),
+    execMuseNote: $('exec-muse-note'),
+    ceoMeeting: $('ceo-meeting'),
+    ceoDirective: $('ceo-directive'),
+    ceoSync: $('ceo-sync'),
 
     targetButtons: Array.prototype.slice.call(document.querySelectorAll('.target')),
     directiveThread: $('directive-thread'),
@@ -73,6 +99,8 @@
   var state = {
     session: null,
     tab: 'directive',
+    view: 'day',
+    serverUp: null,
     target: 'muse',
     mode: 'single',
     meetingTurns: 4,
@@ -223,8 +251,10 @@
     state.directives = readJson(sessionStorage, DIRECTIVES_KEY, []);
     state.hiddenBefore = sessionStorage.getItem(HIDDEN_KEY) || null;
     state.meetingTurns = normaliseTurns(readJson(sessionStorage, TURNS_KEY, 4));
+    setView(state.view);
     renderDirectives();
     renderModeUI();
+    updateCeo();
     syncRoom();
     startTimers();
     refreshDirectives();
@@ -241,7 +271,9 @@
       if (document.visibilityState === 'visible' && state.tab === 'directive') refreshDirectives();
     }, DIRECTIVE_POLL_MS);
     state.roomTimer = setInterval(function () {
-      if (document.visibilityState === 'visible') syncRoom();
+      if (document.visibilityState !== 'visible') return;
+      syncRoom();
+      if (state.tab === 'ceo') checkServer();
     }, ROOM_POLL_MS);
   }
 
@@ -347,6 +379,8 @@
   async function checkServer() {
     if (!BASE_URL) {
       el.serverStatus.textContent = '주소 없음';
+      state.serverUp = false;
+      updateCeo();
       return;
     }
     try {
@@ -355,31 +389,146 @@
       if (data && data.ok) {
         el.serverStatus.textContent = '정상';
         el.serverStatus.className = 'server-dot is-up';
+        state.serverUp = true;
       } else {
         throw new Error('unhealthy');
       }
     } catch (error) {
       el.serverStatus.textContent = '연결 안 됨';
       el.serverStatus.className = 'server-dot is-down';
+      state.serverUp = false;
     }
+    updateCeo();
   }
 
   /* ── 탭 ──────────────────────────────────────────────────── */
 
-  function setTab(tab) {
-    state.tab = tab;
-    var directive = tab === 'directive';
-    el.tabDirective.classList.toggle('is-active', directive);
-    el.tabRoom.classList.toggle('is-active', !directive);
-    el.tabDirective.setAttribute('aria-selected', directive ? 'true' : 'false');
-    el.tabRoom.setAttribute('aria-selected', directive ? 'false' : 'true');
-    el.panelDirective.hidden = !directive;
-    el.panelRoom.hidden = directive;
-    el.panelDirective.classList.toggle('is-active', directive);
-    el.panelRoom.classList.toggle('is-active', !directive);
+  var TAB_PARTS = {
+    directive: { button: 'tabDirective', panel: 'panelDirective' },
+    room: { button: 'tabRoom', panel: 'panelRoom' },
+    ceo: { button: 'tabCeo', panel: 'panelCeo' },
+  };
 
-    if (directive) refreshDirectives();
-    else syncRoom();
+  function setTab(tab) {
+    if (TABS.indexOf(tab) < 0) tab = 'directive';
+    state.tab = tab;
+    TABS.forEach(function (name) {
+      var parts = TAB_PARTS[name];
+      var button = el[parts.button];
+      var panel = el[parts.panel];
+      var active = name === tab;
+      if (!button || !panel) return;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-selected', active ? 'true' : 'false');
+      panel.hidden = !active;
+      panel.classList.toggle('is-active', active);
+    });
+
+    if (tab === 'directive') refreshDirectives();
+    else if (tab === 'room') syncRoom();
+    else {
+      updateCeo();
+      syncRoom();
+      checkServer();
+    }
+  }
+
+  /* ── 탭 3 · 대표실 ───────────────────────────────────────── */
+
+  function autoView() {
+    var hour = new Date().getHours();
+    if (hour >= 19 || hour < 6) return 'night';
+    if (hour >= 16) return 'sunset';
+    return 'day';
+  }
+
+  function normaliseView(value) {
+    return VIEWS.indexOf(value) >= 0 ? value : autoView();
+  }
+
+  function setView(view) {
+    state.view = normaliseView(view);
+    if (el.scene) el.scene.dataset.view = state.view;
+    el.viewPills.forEach(function (pill) {
+      var active = pill.dataset.view === state.view;
+      pill.classList.toggle('is-active', active);
+      pill.setAttribute('aria-checked', active ? 'true' : 'false');
+    });
+    try { sessionStorage.setItem(VIEW_KEY, state.view); } catch (e) { /* private mode */ }
+  }
+
+  function meetingCount(items) {
+    var seen = {};
+    var count = 0;
+    (items || []).forEach(function (item) {
+      if (!item.meeting_id || seen[item.meeting_id]) return;
+      seen[item.meeting_id] = true;
+      count += 1;
+    });
+    return count;
+  }
+
+  function agentStatus(items, sources) {
+    var waiting = (items || []).filter(function (item) {
+      return item.status === 'pending' && sources.indexOf(item.source) >= 0;
+    });
+    if (!waiting.length) return { label: '대기 중', busy: false, meeting: false };
+    var meeting = waiting.some(function (item) { return !!item.meeting_id; });
+    return { label: meeting ? '회의 진행 중' : '답변 작성 중', busy: true, meeting: meeting };
+  }
+
+  function updateCeo() {
+    if (!el.scene) return;
+    var items = state.roomItems || [];
+    var meetings = meetingCount(items);
+    var pending = items.filter(function (item) { return item.status === 'pending'; });
+    var busy = pending.length > 0;
+    var inMeeting = pending.some(function (item) { return !!item.meeting_id; });
+    var pickle = agentStatus(items, PICKLE_SOURCES);
+    var muse = agentStatus(items, MUSE_SOURCES);
+    var countNote = '최근 회의 ' + meetings + '건';
+
+    el.execPickleText.textContent = pickle.label;
+    el.execPickleNote.textContent = pickle.busy ? '지금 답을 쓰는 중이에요' : countNote;
+    el.execPickle.classList.toggle('is-busy', pickle.busy);
+    el.execMuseText.textContent = muse.label;
+    el.execMuseNote.textContent = muse.busy ? '지금 기획을 쓰는 중이에요' : countNote;
+    el.execMuse.classList.toggle('is-busy', muse.busy);
+
+    el.sceneBubble.textContent = inMeeting ? '회의 진행 중' : (busy ? '작업 중' : '대기 중');
+    el.scene.classList.toggle('is-busy', busy);
+    el.scene.classList.toggle('is-server-down', state.serverUp === false);
+    layoutBubble();
+
+    var serverLabel = state.serverUp === true ? '서버 정상' : (state.serverUp === false ? '서버 끊김' : '서버 확인');
+    if (el.sceneServer) el.sceneServer.textContent = serverLabel;
+    if (el.sceneMeetings) el.sceneMeetings.textContent = '최근 회의 ' + meetings + '건';
+    if (el.sceneTime) el.sceneTime.textContent = timeLabel(new Date().toISOString()) + ' 동기화';
+    if (el.ceoSync) {
+      el.ceoSync.textContent = serverLabel + ' · ' + countNote + ' · ' + timeLabel(new Date().toISOString()) + ' 기준';
+    }
+  }
+
+  function layoutBubble() {
+    if (!el.sceneBubble || !el.sceneDot) return;
+    var boxX = 212;
+    var boxW = 120;
+    var width = 0;
+    try { width = el.sceneBubble.getComputedTextLength(); } catch (e) { width = 0; }
+    if (!width) return;
+    var start = boxX + Math.max(8, (boxW - (7 + 6 + width)) / 2);
+    el.sceneDot.setAttribute('cx', (start + 3.4).toFixed(1));
+    el.sceneBubble.setAttribute('text-anchor', 'start');
+    el.sceneBubble.setAttribute('x', (start + 12.8).toFixed(1));
+  }
+
+  function openMeetingFromCeo() {
+    state.mode = 'meeting';
+    renderModeUI();
+    setTab('room');
+    el.roomInput.placeholder = '회의 주제를 입력하세요 (' + state.meetingTurns + '턴)';
+    try { el.roomInput.focus({ preventScroll: true }); } catch (e) { /* older browsers */ }
+    toast('주제를 적고 ↑ 를 누르면 ' + state.meetingTurns + '턴 회의가 열려요');
   }
 
   /* ── 탭 1 · 비서실 지시 ──────────────────────────────────── */
@@ -635,6 +784,7 @@
       var data = await api('/api/agent-chat/feed', { query: { limit: 200 } });
       state.roomItems = data.items || [];
       renderRoom();
+      updateCeo();
     } catch (error) {
       if (error.status !== 401) {
         el.chatStatusText.textContent = '동기화 실패: ' + error.message;
@@ -726,6 +876,13 @@
   function bind() {
     el.tabDirective.addEventListener('click', function () { setTab('directive'); });
     el.tabRoom.addEventListener('click', function () { setTab('room'); });
+    if (el.tabCeo) el.tabCeo.addEventListener('click', function () { setTab('ceo'); });
+
+    el.viewPills.forEach(function (pill) {
+      pill.addEventListener('click', function () { setView(pill.dataset.view); });
+    });
+    if (el.ceoMeeting) el.ceoMeeting.addEventListener('click', openMeetingFromCeo);
+    if (el.ceoDirective) el.ceoDirective.addEventListener('click', function () { setTab('directive'); });
 
     el.targetButtons.forEach(function (button) {
       button.addEventListener('click', function () {
@@ -776,15 +933,19 @@
     document.addEventListener('visibilitychange', function () {
       if (document.visibilityState !== 'visible' || !state.session) return;
       if (state.tab === 'directive') refreshDirectives();
-      else syncRoom();
+      else if (state.tab === 'room') syncRoom();
+      else { syncRoom(); checkServer(); }
     });
   }
 
   /* ── 시작 ────────────────────────────────────────────────── */
 
   function start() {
+    state.view = normaliseView(sessionStorage.getItem(VIEW_KEY));
     bind();
+    setView(state.view);
     renderModeUI();
+    updateCeo();
     checkServer();
 
     var session = loadSession();
