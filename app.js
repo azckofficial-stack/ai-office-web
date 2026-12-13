@@ -717,6 +717,8 @@
       el.roomGuide.textContent = '피클 AI와 메타 뮤즈가 같이 있는 방이에요.';
       el.roomInput.placeholder = '피클 AI에게 한마디…';
     }
+
+    if (!el.panelRoom.hidden) scrollToEnd(el.chatLog);
   }
 
   /* ── 이벤트 ──────────────────────────────────────────────── */
