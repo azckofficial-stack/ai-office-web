@@ -235,7 +235,26 @@ h1, h2, p { margin: 0; }
   gap: 10px;
   -webkit-overflow-scrolling: touch;
 }
-.chat { padding-bottom: 4px; }
+.chat { padding-bottom: 8px; background: #bacee0; }
+#tab-room .room-head {
+  padding: 12px 14px 10px;
+  background: rgba(186, 206, 224, 0.94);
+  border-bottom: 1px solid rgba(29, 27, 22, 0.07);
+}
+.room-count {
+  font-size: 14px;
+  font-weight: 600;
+  color: #526373;
+  margin-left: 3px;
+}
+#tab-room .panel-sub { color: #475868; }
+#tab-room .ghost-button { background: rgba(255, 255, 255, 0.55); border-color: rgba(29, 27, 22, 0.12); color: #2b3844; }
+#tab-room .name-line { color: #2f3b46; }
+#tab-room .msg-time { color: #4a5b6a; }
+#tab-room .waiting { color: #364452; }
+#tab-room .status-line { background: #bacee0; color: #364452; padding-bottom: 6px; }
+#tab-room .composer-wrap { background: #ffffff; border-top: 1px solid rgba(29, 27, 22, 0.08); padding-top: 6px; }
+#tab-room .send-button { background: #fee500; color: #1d1b16; font-weight: 700; }
 
 .empty-note {
   margin: auto;
